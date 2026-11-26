@@ -17,7 +17,8 @@ fn main() {
         println!("cargo:rustc-link-lib=shell32");
         println!("cargo:rustc-link-lib=advapi32"); 
         if gnu {
-            println!("cargo:rustc-link-lib=pthread");
+            // linked dynamically this is the only thing making a binary depend on libwinpthread-1.dll
+            println!("cargo:rustc-link-lib=static:-bundle=pthread");
         }
     } else {
         println!("cargo:rustc-link-lib=pthread");
